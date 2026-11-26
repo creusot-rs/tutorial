@@ -3,3 +3,5 @@ verif
 .why3find
 creusot
 .cargo
+why3find.proofs
+.devcontainer/result
