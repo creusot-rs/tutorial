@@ -14,6 +14,7 @@ use creusot_std::{
         thread::{self, JoinHandleExt},
     },
 };
+use std::sync::atomic::Ordering;
 
 declare_namespace! { PARALLEL_ADD }
 
@@ -77,6 +78,7 @@ pub fn parallel_add() -> i32 {
         let t1 = s.spawn(move |tokens: Ghost<Tokens>| {
             atomic.fetch_add(
                 2,
+                Ordering::SeqCst,
                 ghost! { |c: &mut Committer<_, _, SeqCst, SeqCst>| {
                     inv.open(tokens.into_inner(), |inv: &mut ParallelAddAtomicInv| {
                         inv.auth1.update(*frag1, snapshot!((Some(Excl(true)), Some(Excl(true)))));
@@ -90,6 +92,7 @@ pub fn parallel_add() -> i32 {
         let t2 = s.spawn(move |tokens: Ghost<Tokens>| {
             atomic.fetch_add(
                 2,
+                Ordering::SeqCst,
                 ghost! { |c: &mut Committer<_, _, SeqCst, SeqCst>| {
                     inv.open(tokens.into_inner(), |inv: &mut ParallelAddAtomicInv| {
                         inv.auth2.update(*frag2, snapshot!((Some(Excl(true)), Some(Excl(true)))));
