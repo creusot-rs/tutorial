@@ -1,7 +1,7 @@
 name: Nightly
 on:
   schedule:
-    - cron: '0 2 * * *' # Send notification to mcoulmance plz
+    - cron: '00 2 * * *'
   workflow_dispatch:
 
 jobs:
