@@ -41,5 +41,8 @@ jobs:
           cd ../creusot
           ./INSTALL
 
+      - name: Config
+        run: cargo creusot init --dev-config
+
       - name: Run Creusot
         run: cargo creusot -- -Fsolutions
