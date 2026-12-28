@@ -60,8 +60,8 @@ jobs:
           cd ../creusot
           ./INSTALL
 
-      - name: Update registry
-        run: cargo update --dry-run
+      - name: Config
+        run: cargo creusot init --dev-config
 
       - name: Run Creusot
         run: cargo creusot -- -Fsolutions
